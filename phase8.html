@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>G1351: Filament Astrolabe — Phase 8: Chamber Calibration</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="lab-shell">
+    <!-- Top HUD -->
+    <header class="hud-bar">
+      <div class="hud-brand">
+        <span class="badge-code">G1351</span>
+        <div class="title-group">
+          <h1>FILAMENT ASTROLABE</h1>
+          <p class="phase-subtitle">LEVEL 02 FINALE // PHASE 08: <span class="highlight">CHAMBER CALIBRATION</span></p>
+        </div>
+      </div>
+
+      <div class="hud-metrics">
+        <div class="metric-card">
+          <span class="metric-label">COUNTDOWN</span>
+          <span id="phase-timer" class="metric-value nixie">01:15.0</span>
+        </div>
+
+        <div class="metric-card">
+          <span class="metric-label">MAGNETIC FIELD</span>
+          <span id="interference-status" class="metric-value" style="font-size:0.85rem;color:#4deeea;">NOMINAL</span>
+        </div>
+
+        <div class="metric-card progress-card">
+          <div class="progress-header">
+            <span class="metric-label">CALIBRATION (±5°)</span>
+            <span id="progress-percent" class="metric-value">0%</span>
+          </div>
+          <div class="progress-track">
+            <div id="progress-fill" class="progress-fill"></div>
+          </div>
+          <div class="ring-badges">
+            <span id="badge-outer" class="ring-badge">OUTER: TRACKING</span>
+            <span id="badge-middle" class="ring-badge">MID: TRACKING</span>
+            <span id="badge-inner" class="ring-badge">INNER: TRACKING</span>
+          </div>
+        </div>
+
+        <div class="hud-actions">
+          <a href="phase7.html" class="action-btn secondary" style="text-decoration:none;">← PHASE 7</a>
+          <button id="btn-sound" class="icon-btn" title="Toggle Audio" aria-label="Toggle Audio">🔊</button>
+          <button id="btn-restart-hud" class="action-btn secondary" title="Restart Phase (R)">↺ RESTART</button>
+        </div>
+      </div>
+    </header>
+
+    <!-- Main Laboratory Viewport -->
+    <main class="lab-stage">
+      <canvas id="lab-canvas" aria-label="Filament Astrolabe Phase 8 Canvas"></canvas>
+
+      <!-- Chamber Calibration Briefing Panel -->
+      <aside id="instructions-panel" class="glass-panel instructions-panel">
+        <div class="panel-header">
+          <span class="tube-dot"></span>
+          <h2>CHAMBER CALIBRATION</h2>
+          <button id="btn-toggle-help" class="mini-btn" title="Minimize/Expand">−</button>
+        </div>
+        <div id="instructions-body" class="panel-body">
+          <p class="lead">
+            <strong>Level 2 Finale:</strong> Track all three <strong>moving stars</strong> (±5° precision) while surviving <strong>magnetic interference</strong> before the 75s countdown ends.
+          </p>
+          <ul class="instruction-list">
+            <li><span class="key-pill">A / D</span> Outer Ring (Star α: +10°/s)</li>
+            <li><span class="key-pill">W / S</span> Middle Ring (Star β: -13°/s)</li>
+            <li><span class="key-pill">Q / E</span> Inner Ring (Star γ: +16°/s)</li>
+            <li><span class="key-pill">Mouse</span> Drag any unjammed ring.</li>
+          </ul>
+          <div class="tip-box">
+            <strong>Warning:</strong> Every 8s, your most recently used ring jams for 3.0s!
+          </div>
+        </div>
+      </aside>
+
+      <!-- On-Screen Ring Controls -->
+      <section class="controls-dock glass-panel" aria-label="Astrolabe Ring Controls">
+        <div class="ring-control-group">
+          <span class="control-label">OUTER → α <small>(A / D)</small></span>
+          <div class="btn-pair">
+            <button id="outer-ccw" class="dial-btn">⟲ -5°</button>
+            <button id="outer-cw" class="dial-btn">+5° ⟳</button>
+          </div>
+        </div>
+
+        <div class="divider-v"></div>
+
+        <div class="ring-control-group">
+          <span class="control-label">MIDDLE → β <small>(W / S)</small></span>
+          <div class="btn-pair">
+            <button id="middle-ccw" class="dial-btn">⟲ -5°</button>
+            <button id="middle-cw" class="dial-btn">+5° ⟳</button>
+          </div>
+        </div>
+
+        <div class="divider-v"></div>
+
+        <div class="ring-control-group">
+          <span class="control-label">INNER → γ <small>(Q / E)</small></span>
+          <div class="btn-pair">
+            <button id="inner-ccw" class="dial-btn">⟲ -5°</button>
+            <button id="inner-cw" class="dial-btn">+5° ⟳</button>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- Level 2 Complete / Timeout Modal -->
+    <div id="success-modal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="success-title">
+      <div class="modal-card glass-panel">
+        <div class="modal-glow"></div>
+        <div id="modal-icon" class="success-icon">🔓 ★ ★ ★</div>
+        <h2 id="success-title">LEVEL 2 COMPLETE</h2>
+        <p id="modal-subtitle" class="modal-subtitle">Phase 08: Chamber Calibration — Level 3 Unlocked!</p>
+
+        <div class="stats-grid">
+          <div class="stat-box">
+            <span class="stat-label">TIME LEFT</span>
+            <span id="final-time" class="stat-value nixie">00:00.0</span>
+          </div>
+          <div class="stat-box">
+            <span class="stat-label">LEVEL 3</span>
+            <span id="unlock-status" class="stat-value gold">UNLOCKED</span>
+          </div>
+        </div>
+
+        <p id="next-phase-note" class="next-note hidden">
+          Level 3 (Phase 09) is now unlocked!
+        </p>
+
+        <div class="modal-actions">
+          <button id="btn-restart-modal" class="action-btn secondary">↺ RESTART PHASE</button>
+          <button id="btn-next-phase" class="action-btn primary">LEVEL 3 (UNLOCKED) →</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="phase8.js"></script>
+</body>
+</html>
