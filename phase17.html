@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>G1351: Filament Astrolabe — Phase 17: Four-Star Network</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="lab-shell">
+    <!-- Top HUD -->
+    <header class="hud-bar">
+      <div class="hud-brand">
+        <span class="badge-code">G1351</span>
+        <div class="title-group">
+          <h1>FILAMENT ASTROLABE</h1>
+          <p class="phase-subtitle">LEVEL 05 // PHASE 17: <span class="highlight">FOUR-STAR NETWORK</span></p>
+        </div>
+      </div>
+
+      <div class="hud-metrics">
+        <div class="metric-card">
+          <span class="metric-label">PHASE TIMER</span>
+          <span id="phase-timer" class="metric-value nixie">00:00.0</span>
+        </div>
+
+        <div class="metric-card">
+          <span class="metric-label">EMP</span>
+          <span id="emp-status" class="metric-value" style="font-size:0.78rem;color:#4deeea;">7.0s</span>
+        </div>
+
+        <div class="metric-card">
+          <span class="metric-label">ANODE TEMP</span>
+          <span id="heat-status" class="metric-value" style="font-size:0.78rem;color:#4deeea;">20%</span>
+        </div>
+
+        <div class="metric-card progress-card">
+          <div class="progress-header">
+            <span class="metric-label">NETWORK SYNC</span>
+            <span id="progress-percent" class="metric-value">0%</span>
+          </div>
+          <div class="progress-track">
+            <div id="progress-fill" class="progress-fill"></div>
+          </div>
+          <div class="ring-badges">
+            <span id="badge-r1" class="ring-badge">R1</span>
+            <span id="badge-r2" class="ring-badge">R2</span>
+            <span id="badge-r3" class="ring-badge">R3</span>
+            <span id="badge-r4" class="ring-badge">R4</span>
+          </div>
+        </div>
+
+        <div class="hud-actions">
+          <a href="phase16.html" class="action-btn secondary" style="text-decoration:none;">← PHASE 16</a>
+          <button id="btn-sound" class="icon-btn" title="Toggle Audio" aria-label="Toggle Audio">🔊</button>
+          <button id="btn-restart-hud" class="action-btn secondary" title="Restart Phase (R)">↺ RESTART</button>
+        </div>
+      </div>
+    </header>
+
+    <!-- Main Laboratory Viewport -->
+    <main class="lab-stage">
+      <canvas id="lab-canvas" aria-label="Filament Astrolabe Phase 17 Canvas"></canvas>
+
+      <!-- Four-Star Network Briefing Panel -->
+      <aside id="instructions-panel" class="glass-panel instructions-panel">
+        <div class="panel-header">
+          <span class="tube-dot"></span>
+          <h2>FOUR-STAR NETWORK</h2>
+          <button id="btn-toggle-help" class="mini-btn" title="Minimize/Expand">−</button>
+        </div>
+        <div id="instructions-body" class="panel-body">
+          <p class="lead">
+            <strong>Level 5:</strong> Synchronize 4 interconnected rings to the Four-Star Network while managing <strong>EMP</strong> and <strong>Anode Heat</strong>.
+          </p>
+          <ul class="instruction-list" style="font-family:Consolas,monospace;font-size:0.75rem;">
+            <li><span style="color:#4deeea;">R1 (A/D)</span> → 030° : <span id="tel-r1">000°</span></li>
+            <li><span style="color:#ff6bcb;">R2 (W/S)</span> → 120° : <span id="tel-r2">000°</span></li>
+            <li><span style="color:#ffd584;">R3 (Q/E)</span> → 210° : <span id="tel-r3">000°</span></li>
+            <li><span style="color:#a78bfa;">R4 (Z/C)</span> → 300° : <span id="tel-r4">000°</span></li>
+          </ul>
+          <div class="tip-box">
+            <strong>Coupling:</strong> R1→R2 (+½), R2→R3 (−½), R3→R4 (+½).
+          </div>
+        </div>
+      </aside>
+
+      <!-- On-Screen Ring Controls -->
+      <section class="controls-dock glass-panel" aria-label="Astrolabe Ring Controls">
+        <div class="ring-control-group">
+          <span class="control-label">R1 <small>(A/D)</small></span>
+          <div class="btn-pair">
+            <button id="r1-ccw" class="dial-btn">-5°</button>
+            <button id="r1-cw" class="dial-btn">+5°</button>
+          </div>
+        </div>
+
+        <div class="divider-v"></div>
+
+        <div class="ring-control-group">
+          <span class="control-label">R2 <small>(W/S)</small></span>
+          <div class="btn-pair">
+            <button id="r2-ccw" class="dial-btn">-5°</button>
+            <button id="r2-cw" class="dial-btn">+5°</button>
+          </div>
+        </div>
+
+        <div class="divider-v"></div>
+
+        <div class="ring-control-group">
+          <span class="control-label">R3 <small>(Q/E)</small></span>
+          <div class="btn-pair">
+            <button id="r3-ccw" class="dial-btn">-5°</button>
+            <button id="r3-cw" class="dial-btn">+5°</button>
+          </div>
+        </div>
+
+        <div class="divider-v"></div>
+
+        <div class="ring-control-group">
+          <span class="control-label">R4 <small>(Z/C)</small></span>
+          <div class="btn-pair">
+            <button id="r4-ccw" class="dial-btn">-5°</button>
+            <button id="r4-cw" class="dial-btn">+5°</button>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- Success / Overheat Modal -->
+    <div id="success-modal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="success-title">
+      <div class="modal-card glass-panel">
+        <div class="modal-glow"></div>
+        <div id="modal-icon" class="success-icon">✦ ★ ★ ★ ★</div>
+        <h2 id="success-title">NETWORK SYNCHRONIZED</h2>
+        <p id="modal-subtitle" class="modal-subtitle">Phase 17: Four-Star Network — Phase 18 Unlocked!</p>
+
+        <div class="stats-grid">
+          <div class="stat-box">
+            <span class="stat-label">TIME</span>
+            <span id="final-time" class="stat-value nixie">00:00.0</span>
+          </div>
+          <div class="stat-box">
+            <span class="stat-label">PHASE 18</span>
+            <span id="unlock-status" class="stat-value gold">UNLOCKED</span>
+          </div>
+        </div>
+
+        <p id="next-phase-note" class="next-note hidden">
+          Phase 18 is now unlocked! (Phase 18 module coming soon.)
+        </p>
+
+        <div class="modal-actions">
+          <button id="btn-restart-modal" class="action-btn secondary">↺ RESTART PHASE</button>
+          <button id="btn-next-phase" class="action-btn primary">PHASE 18 (UNLOCKED) →</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="phase17.js"></script>
+</body>
+</html>
