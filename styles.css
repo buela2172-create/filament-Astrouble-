@@ -1,0 +1,470 @@
+:root {
+  --bg-deep: #07090e;
+  --bg-panel: rgba(14, 19, 29, 0.82);
+  --border-glass: rgba(255, 166, 77, 0.28);
+  --tungsten: #ff9d3b;
+  --tungsten-bright: #ffd584;
+  --cyan-vacuum: #4deeea;
+  --text-main: #e8eef7;
+  --text-muted: #8f9bb3;
+  --success: #5ce6a0;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html, body {
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  background: radial-gradient(circle at 50% 45%, #111827 0%, var(--bg-deep) 75%);
+  color: var(--text-main);
+  font-family: "Segoe UI", system-ui, -apple-system, sans-serif;
+  user-select: none;
+}
+
+.lab-shell {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  height: 100%;
+}
+
+/* HUD Bar */
+.hud-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 10px 20px;
+  background: rgba(9, 12, 19, 0.92);
+  border-bottom: 1px solid var(--border-glass);
+  box-shadow: 0 4px 24px rgba(0, 0, 0, 0.55);
+  z-index: 10;
+}
+
+.hud-brand {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.badge-code {
+  padding: 4px 8px;
+  border-radius: 4px;
+  background: rgba(255, 157, 59, 0.14);
+  border: 1px solid var(--tungsten);
+  color: var(--tungsten-bright);
+  font-weight: 700;
+  font-size: 0.78rem;
+  letter-spacing: 1px;
+}
+
+.title-group h1 {
+  font-size: 1.05rem;
+  letter-spacing: 2px;
+  color: var(--text-main);
+}
+
+.phase-subtitle {
+  font-size: 0.75rem;
+  letter-spacing: 1.5px;
+  color: var(--text-muted);
+}
+
+.phase-subtitle .highlight {
+  color: var(--tungsten-bright);
+  font-weight: 600;
+}
+
+.hud-metrics {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+
+.metric-card {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  padding: 6px 12px;
+  background: rgba(20, 26, 38, 0.75);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 8px;
+}
+
+.metric-label {
+  font-size: 0.65rem;
+  letter-spacing: 1.2px;
+  color: var(--text-muted);
+}
+
+.metric-value {
+  font-size: 1.05rem;
+  font-weight: 700;
+  color: var(--tungsten-bright);
+}
+
+.nixie {
+  font-family: "Consolas", "Courier New", monospace;
+  text-shadow: 0 0 10px rgba(255, 157, 59, 0.65);
+}
+
+.progress-card {
+  min-width: 220px;
+}
+
+.progress-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.progress-track {
+  width: 100%;
+  height: 7px;
+  background: rgba(255, 255, 255, 0.08);
+  border-radius: 999px;
+  overflow: hidden;
+}
+
+.progress-fill {
+  width: 0%;
+  height: 100%;
+  background: linear-gradient(90deg, var(--tungsten), var(--tungsten-bright), var(--success));
+  box-shadow: 0 0 10px rgba(255, 157, 59, 0.7);
+  transition: width 0.15s ease-out;
+}
+
+.ring-badges {
+  display: flex;
+  justify-content: space-between;
+  gap: 8px;
+  margin-top: 2px;
+}
+
+.ring-badge {
+  font-size: 0.62rem;
+  letter-spacing: 0.8px;
+  color: var(--text-muted);
+}
+
+.ring-badge.locked {
+  color: var(--success);
+  font-weight: 700;
+  text-shadow: 0 0 8px rgba(92, 230, 160, 0.5);
+}
+
+.hud-actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+/* Main Stage */
+.lab-stage {
+  position: relative;
+  flex: 1;
+  width: 100%;
+  overflow: hidden;
+}
+
+#lab-canvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+  cursor: grab;
+}
+
+#lab-canvas:active {
+  cursor: grabbing;
+}
+
+/* Glass Panels */
+.glass-panel {
+  background: var(--bg-panel);
+  border: 1px solid var(--border-glass);
+  border-radius: 12px;
+  backdrop-filter: blur(10px);
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.55), inset 0 0 18px rgba(255, 157, 59, 0.06);
+}
+
+/* Instructions Panel */
+.instructions-panel {
+  position: absolute;
+  top: 16px;
+  left: 16px;
+  width: 300px;
+  z-index: 5;
+}
+
+.panel-header {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 14px;
+  border-bottom: 1px solid rgba(255, 157, 59, 0.18);
+}
+
+.tube-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--tungsten);
+  box-shadow: 0 0 10px var(--tungsten);
+}
+
+.panel-header h2 {
+  flex: 1;
+  font-size: 0.78rem;
+  letter-spacing: 1.2px;
+  color: var(--tungsten-bright);
+}
+
+.mini-btn {
+  background: transparent;
+  border: 1px solid rgba(255, 255, 255, 0.15);
+  color: var(--text-main);
+  width: 22px;
+  height: 22px;
+  border-radius: 4px;
+  cursor: pointer;
+}
+
+.panel-body {
+  padding: 12px 14px;
+  font-size: 0.82rem;
+  line-height: 1.45;
+  color: var(--text-main);
+}
+
+.panel-body.collapsed {
+  display: none;
+}
+
+.lead {
+  margin-bottom: 10px;
+}
+
+.star-text {
+  color: var(--cyan-vacuum);
+  font-weight: 700;
+}
+
+.instruction-list {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  margin-bottom: 10px;
+}
+
+.key-pill {
+  display: inline-block;
+  padding: 1px 6px;
+  margin-right: 4px;
+  border-radius: 4px;
+  background: rgba(255, 157, 59, 0.15);
+  border: 1px solid rgba(255, 157, 59, 0.4);
+  color: var(--tungsten-bright);
+  font-family: "Consolas", monospace;
+  font-size: 0.74rem;
+}
+
+.tip-box {
+  padding: 8px 10px;
+  border-radius: 6px;
+  background: rgba(77, 238, 234, 0.08);
+  border: 1px solid rgba(77, 238, 234, 0.25);
+  font-size: 0.76rem;
+  color: #cdeff0;
+}
+
+/* Controls Dock */
+.controls-dock {
+  position: absolute;
+  bottom: 16px;
+  left: 50%;
+  transform: translateX(-50%);
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  padding: 10px 18px;
+  z-index: 5;
+}
+
+.ring-control-group {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+}
+
+.control-label {
+  font-size: 0.7rem;
+  letter-spacing: 1px;
+  color: var(--text-muted);
+}
+
+.control-label small {
+  color: var(--tungsten);
+}
+
+.btn-pair {
+  display: flex;
+  gap: 8px;
+}
+
+.divider-v {
+  width: 1px;
+  height: 36px;
+  background: rgba(255, 157, 59, 0.25);
+}
+
+/* Buttons */
+.dial-btn, .action-btn, .icon-btn {
+  cursor: pointer;
+  border-radius: 6px;
+  font-weight: 600;
+  transition: all 0.15s ease;
+}
+
+.dial-btn {
+  padding: 6px 12px;
+  background: rgba(255, 157, 59, 0.12);
+  border: 1px solid rgba(255, 157, 59, 0.45);
+  color: var(--tungsten-bright);
+  font-size: 0.8rem;
+}
+
+.dial-btn:hover {
+  background: rgba(255, 157, 59, 0.28);
+  box-shadow: 0 0 12px rgba(255, 157, 59, 0.4);
+}
+
+.icon-btn {
+  padding: 6px 10px;
+  background: rgba(255, 255, 255, 0.06);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  color: var(--text-main);
+}
+
+.action-btn {
+  padding: 8px 14px;
+  font-size: 0.8rem;
+  letter-spacing: 0.8px;
+}
+
+.action-btn.secondary {
+  background: rgba(255, 255, 255, 0.07);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  color: var(--text-main);
+}
+
+.action-btn.secondary:hover {
+  background: rgba(255, 255, 255, 0.15);
+}
+
+.action-btn.primary {
+  background: linear-gradient(135deg, var(--tungsten), #ff7b00);
+  border: 1px solid var(--tungsten-bright);
+  color: #140c02;
+  box-shadow: 0 0 16px rgba(255, 157, 59, 0.45);
+}
+
+.action-btn.primary:hover {
+  filter: brightness(1.1);
+}
+
+/* Success Modal */
+.modal-backdrop {
+  position: fixed;
+  inset: 0;
+  background: rgba(4, 6, 12, 0.78);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 20;
+}
+
+.modal-backdrop.hidden {
+  display: none;
+}
+
+.modal-card {
+  position: relative;
+  width: 380px;
+  max-width: 92vw;
+  padding: 28px 24px;
+  text-align: center;
+}
+
+.success-icon {
+  font-size: 2.6rem;
+  color: var(--cyan-vacuum);
+  text-shadow: 0 0 22px var(--cyan-vacuum);
+  margin-bottom: 8px;
+}
+
+.modal-card h2 {
+  letter-spacing: 2px;
+  color: var(--tungsten-bright);
+  margin-bottom: 4px;
+}
+
+.modal-subtitle {
+  font-size: 0.82rem;
+  color: var(--text-muted);
+  margin-bottom: 18px;
+}
+
+.stats-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+  margin-bottom: 16px;
+}
+
+.stat-box {
+  padding: 10px;
+  border-radius: 8px;
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.stat-label {
+  font-size: 0.68rem;
+  color: var(--text-muted);
+  letter-spacing: 1px;
+}
+
+.stat-value {
+  font-size: 1.1rem;
+  font-weight: 700;
+}
+
+.stat-value.gold {
+  color: var(--success);
+}
+
+.next-note {
+  font-size: 0.78rem;
+  color: var(--tungsten-bright);
+  margin-bottom: 14px;
+}
+
+.next-note.hidden {
+  display: none;
+}
+
+.modal-actions {
+  display: flex;
+  justify-content: center;
+  gap: 12px;
+}
