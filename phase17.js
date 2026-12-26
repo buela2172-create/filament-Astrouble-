@@ -499,7 +499,7 @@
   btnRestartModal.addEventListener("click", resetPhase);
 
   btnNextPhase.addEventListener("click", () => {
-    nextPhaseNoteEl.classList.remove("hidden");
+    window.location.href = "phase18.html";
   });
 
   btnSound.addEventListener("click", () => {
